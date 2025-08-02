@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Ponto</title>
+    
+    <!-- Tailwind CSS CDN (ainda necessário para as classes utilitárias) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Link para o arquivo de CSS externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 text-gray-800 flex items-center justify-center min-h-screen">
+
+    <div class="w-full max-w-md mx-auto bg-white rounded-2xl shadow-lg p-6 md:p-8">
+        
+        <!-- Cabeçalho -->
+        <header class="flex justify-between items-center pb-4 border-b border-gray-100">
+            <div class="flex items-center gap-2">
+                <svg class="w-8 h-8 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="font-bold text-lg text-gray-700">Ponto Web</span>
+            </div>
+            <div class="text-right">
+                <p class="font-semibold text-sm">Ana Silva</p>
+                <p class="text-xs text-gray-500">Desenvolvedora</p>
+            </div>
+        </header>
+
+        <!-- Corpo Principal -->
+        <main class="text-center my-10">
+            <!-- Relógio Digital -->
+            <div id="clock" class="text-6xl font-black text-gray-900 tracking-tighter">
+                12:07:45
+            </div>
+            <!-- Data Atual -->
+            <div id="date" class="text-lg text-gray-500 mt-2">
+                sábado, 2 de agosto de 2025
+            </div>
+
+            <!-- Botão de Ação -->
+            <button id="register-btn" class="btn-register w-full bg-indigo-600 text-white font-bold py-4 rounded-xl mt-10 shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50">
+                REGISTRAR PONTO
+            </button>
+            <p id="geolocation-status" class="text-xs text-gray-400 mt-3 h-4"></p>
+        </main>
+
+        <!-- Seção de Últimos Registros -->
+        <div class="space-y-3">
+            <h3 class="font-bold text-sm text-gray-600 mb-3">Últimos Registros do Dia</h3>
+            <div id="records-list" class="space-y-2">
+                <!-- Registros pré-existentes para exemplo -->
+                <div class="bg-gray-100 p-3 rounded-lg flex justify-between items-center text-sm">
+                    <p class="font-medium">Entrada</p>
+                    <p class="font-mono bg-white px-2 py-1 rounded-md text-gray-700">08:01:15</p>
+                </div>
+                <div class="bg-gray-100 p-3 rounded-lg flex justify-between items-center text-sm">
+                    <p class="font-medium">Saída Intervalo</p>
+                    <p class="font-mono bg-white px-2 py-1 rounded-md text-gray-700">12:00:32</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Rodapé de Navegação -->
+        <footer class="mt-8 pt-4 border-t border-gray-100 flex justify-around text-sm">
+            <a href="#" class="font-semibold text-indigo-600 hover:text-indigo-800">Espelho de Ponto</a>
+            <a href="#" class="font-semibold text-gray-500 hover:text-gray-700">Sair</a>
+        </footer>
+    </div>
+    
+    <!-- Modal de Confirmação -->
+    <div id="confirmation-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden transition-opacity duration-300">
+        <div class="bg-white rounded-lg shadow-xl p-6 text-center transform transition-all scale-95 opacity-0">
+            <svg class="mx-auto h-12 w-12 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h3 class="text-lg font-medium text-gray-900 mt-4">Ponto Registrado!</h3>
+            <p id="modal-text" class="text-sm text-gray-600 mt-2"></p>
+        </div>
+    </div>
+
+    <!-- Link para o arquivo de JavaScript externo -->
+    <!-- O atributo 'defer' garante que o script só execute após o HTML ser totalmente carregado -->
+    <script src="script.js" defer></script>
+</body>
+</html>

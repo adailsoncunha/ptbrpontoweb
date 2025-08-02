@@ -1,0 +1,30 @@
+/* Define a fonte Inter como padrão para todo o corpo do documento */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Efeito de transição suave para o botão de registro */
+.btn-register {
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+/* Efeito de clique no botão */
+.btn-register:active {
+    transform: scale(0.98);
+}
+
+/* Animação de fade-in para os novos registros na lista */
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(-10px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
